@@ -1,0 +1,27 @@
+# .htaccess - URL Routing Configuration
+# Bu dosya, PHP API endpoint'lerini router'dan geçirmek için kullanılır
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+    
+    # Don't rewrite if the file exists
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    
+    # Route /api/* requests to api.php
+    RewriteRule ^api/([a-zA-Z0-9_-]+)/?$ api-example.php?action=$1 [QSA,L]
+    
+    # Alternative: Direct routing to specific endpoints
+    RewriteRule ^api/save-name/?$ api-example.php?action=save_character_name [QSA,L]
+    RewriteRule ^api/save-class/?$ api-example.php?action=save_class_selection [QSA,L]
+    RewriteRule ^api/create-character/?$ api-example.php?action=create_character [QSA,L]
+</IfModule>
+
+# Add headers
+<IfModule mod_headers.c>
+    Header set Access-Control-Allow-Origin "*"
+    Header set Access-Control-Allow-Methods "GET, POST, OPTIONS"
+    Header set Access-Control-Allow-Headers "Content-Type, Accept"
+    Header set Content-Type "application/json; charset=utf-8"
+</IfModule>

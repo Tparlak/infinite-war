@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infinite War - RPG Adventure</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="tavern-bg"></div>
+
+    <!-- Page Transition Overlay -->
+    <div class="page-transition"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title">INFINITE WAR</h1>
+            <p class="subtitle">Enter the battlefield and craft your legacy</p>
+            <button class="logout-btn" id="headerLogoutBtn">⟵ Logout</button>
+            <button class="new-character-btn">✨ New Character</button>
+        </header>
+
+        <!-- Characters Grid -->
+        <div class="characters-grid">
+            <!-- Character Card 1: Archer -->
+            <div class="character-card">
+                <div class="card-inner">
+                    <div class="level-badge">LVL 1</div>
+                    <div class="character-image">
+                        <!-- GEREKLI: Archer karakterinin video görseli/animasyonu (200x250px, MP4 formatı) -->
+                        <video autoplay muted loop playsinline data-character="archer">
+                            <source src="" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                    <div class="character-info">
+                        <h2 class="character-name archer-name">WILLIANZ</h2>
+                        <div class="character-class">
+                            <span class="class-icon">🏹</span>
+                            <span>Archer</span>
+                        </div>
+                        <div class="character-location">
+                            <span class="location-icon">📍</span>
+                            <span>Eldervale</span>
+                        </div>
+                    </div>
+                    <div class="character-meta">
+                        <div class="meta-item">
+                            <span class="meta-label">Created</span>
+                            <span class="meta-value">Jan 2026</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Status</span>
+                            <span class="meta-value active">Active</span>
+                        </div>
+                    </div>
+                    <button class="play-btn">▶ Play</button>
+                </div>
+            </div>
+
+            <!-- Character Card 2: Swordsman -->
+            <div class="character-card">
+                <div class="card-inner">
+                    <div class="level-badge">LVL 1</div>
+                    <div class="character-image">
+                        <!-- GEREKLI: Swordsman karakterinin video görseli/animasyonu (200x250px, MP4 formatı) -->
+                        <video autoplay muted loop playsinline data-character="swordsman">
+                            <source src="" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                    <div class="character-info">
+                        <h2 class="character-name swordsman-name">WILL</h2>
+                        <div class="character-class">
+                            <span class="class-icon">⚔️</span>
+                            <span>Swordsman</span>
+                        </div>
+                        <div class="character-location">
+                            <span class="location-icon">📍</span>
+                            <span>Stormhaven</span>
+                        </div>
+                    </div>
+                    <div class="character-meta">
+                        <div class="meta-item">
+                            <span class="meta-label">Created</span>
+                            <span class="meta-value">Jan 2026</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Status</span>
+                            <span class="meta-value active">Active</span>
+                        </div>
+                    </div>
+                    <button class="play-btn">▶ Play</button>
+                </div>
+            </div>
+
+            <!-- Character Card 3: Mage -->
+            <div class="character-card">
+                <div class="card-inner">
+                    <div class="level-badge">LVL 1</div>
+                    <div class="character-image">
+                        <!-- GEREKLI: Mage karakterinin video görseli/animasyonu (200x250px, MP4 formatı) -->
+                        <video autoplay muted loop playsinline data-character="mage">
+                            <source src="" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                    <div class="character-info">
+                        <h2 class="character-name mage-name">WILLIAN</h2>
+                        <div class="character-class">
+                            <span class="class-icon">✨</span>
+                            <span>Mage</span>
+                        </div>
+                        <div class="character-location">
+                            <span class="location-icon">📍</span>
+                            <span>Aethersys</span>
+                        </div>
+                    </div>
+                    <div class="character-meta">
+                        <div class="meta-item">
+                            <span class="meta-label">Created</span>
+                            <span class="meta-value">Jan 2026</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Status</span>
+                            <span class="meta-value active">Active</span>
+                        </div>
+                    </div>
+                    <button class="play-btn">▶ Play</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Character Creation Modal -->
+    <div id="characterModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Yeni Karakter Oluştur</h2>
+                <span class="modal-close">&times;</span>
+            </div>
+            <form id="characterForm" class="modal-form">
+                <div class="form-group">
+                    <label for="characterName">Karakter Adı:</label>
+                    <input type="text" id="characterName" name="characterName" placeholder="Örn: Arthus" required>
+                </div>
+                <div class="form-group">
+                    <label for="characterClass">Sınıf Seç:</label>
+                    <select id="characterClass" name="characterClass" required>
+                        <option value="">-- Seçim Yap --</option>
+                        <option value="Archer">🏹 Archer (Okçu)</option>
+                        <option value="Swordsman">⚔️ Swordsman (Kılıçlı)</option>
+                        <option value="Mage">✨ Mage (Sihirbaz)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="characterLocation">Başlangıç Bölgesi:</label>
+                    <select id="characterLocation" name="characterLocation" required>
+                        <option value="">-- Seçim Yap --</option>
+                        <option value="Eldervale">📍 Eldervale</option>
+                        <option value="Stormhaven">📍 Stormhaven</option>
+                        <option value="Aethersys">📍 Aethersys</option>
+                    </select>
+                </div>
+                <div class="modal-buttons">
+                    <button type="submit" class="modal-btn-create">Oluştur</button>
+                    <button type="button" class="modal-btn-cancel" id="cancelBtn">İptal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Character Naming Screen -->
+    <div id="namingScreen" class="naming-screen">
+        <div class="naming-overlay"></div>
+        <div class="naming-container">
+            <div class="naming-header">
+                <button class="naming-back-btn">⟵ Back</button>
+                <button class="naming-exit-btn">✕ Exit</button>
+            </div>
+            <source src="path/to/archer-video.mp4" type="video/mp4">
+
+            <div class="naming-content">
+                <h1 class="naming-title">WHAT IS YOUR NAME, TRAVELER?</h1>
+                <p class="naming-subtitle">THIS WILL BE YOUR LEGEND</p>
+
+                <form id="namingForm" class="naming-form">
+                    <input type="text" id="characterNameInput" class="naming-input" placeholder="Type your name..."
+                        maxlength="20" autocomplete="off">
+                    <div class="naming-input-underline"></div>
+                </form>
+
+                <div class="naming-hints">
+                    <p class="hint-text">Press ENTER to continue...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Class Selection Screen -->
+    <div id="classScreen" class="class-screen">
+        <div class="class-overlay"></div>
+        <div class="class-container">
+            <div class="class-header">
+                <button class="class-back-btn">⟵ Back</button>
+                <h1 class="class-title">CHOOSE YOUR PATH</h1>
+                <button class="class-exit-btn">✕ Exit</button>
+            </div>
+
+            <div class="class-content">
+                <p class="class-subtitle">Select your character class to master</p>
+
+                <div class="class-cards-grid">
+                    <!-- Archer Class Card -->
+                    <div class="class-card archer-class">
+                        <div class="class-card-inner">
+                            <h2 class="class-card-title">ARCHER</h2>
+                            <div class="class-card-icon">🏹</div>
+                            <p class="class-card-desc">Swift and precise. Master the bow and strike from shadows.</p>
+                            <div class="class-card-stats">
+                                <span>Speed: ⭐⭐⭐⭐</span>
+                                <span>Damage: ⭐⭐⭐</span>
+                            </div>
+                            <button class="class-select-btn">Select</button>
+                        </div>
+                    </div>
+
+                    <!-- Swordsman Class Card -->
+                    <div class="class-card swordsman-class">
+                        <div class="class-card-inner">
+                            <h2 class="class-card-title">SWORDSMAN</h2>
+                            <div class="class-card-icon">⚔️</div>
+                            <p class="class-card-desc">Strong and resilient. Wield the blade with honor and might.</p>
+                            <div class="class-card-stats">
+                                <span>Defense: ⭐⭐⭐⭐</span>
+                                <span>Damage: ⭐⭐⭐⭐</span>
+                            </div>
+                            <button class="class-select-btn">Select</button>
+                        </div>
+                    </div>
+
+                    <!-- Mage Class Card -->
+                    <div class="class-card mage-class">
+                        <div class="class-card-inner">
+                            <h2 class="class-card-title">MAGE</h2>
+                            <div class="class-card-icon">✨</div>
+                            <p class="class-card-desc">Mystical and powerful. Command the arcane forces of magic.</p>
+                            <div class="class-card-stats">
+                                <span>Magic: ⭐⭐⭐⭐⭐</span>
+                                <span>Damage: ⭐⭐⭐⭐</span>
+                            </div>
+                            <button class="class-select-btn">Select</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirm Destiny Modal -->
+    <div id="confirmModal" class="confirm-modal-overlay">
+        <div class="confirm-modal">
+            <div class="confirm-modal-icon">⚔️</div>
+            <h1 class="confirm-modal-title">CONFIRM DESTINY</h1>
+            <p class="confirm-modal-text">
+                Are you sure you want to walk the path of the <span id="selectedClassName"
+                    class="class-highlight">ARCHER</span>?
+            </p>
+            <div class="confirm-modal-buttons">
+                <button id="returnBtn" class="modal-btn modal-btn-return">RETURN</button>
+                <button id="acceptBtn" class="modal-btn modal-btn-accept">ACCEPT FATE</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Begin Journey Screen -->
+    <div id="beginScreen" class="begin-screen">
+        <div class="begin-silhouette"></div>
+        <div class="begin-container">
+            <a href="#" class="begin-change-selection">← CHANGE SELECTION</a>
+
+            <div class="begin-card">
+                <div class="begin-corner begin-corner-tl"></div>
+                <div class="begin-corner begin-corner-tr"></div>
+                <div class="begin-corner begin-corner-bl"></div>
+                <div class="begin-corner begin-corner-br"></div>
+
+                <div class="begin-card-image">
+                    <video autoplay muted loop playsinline id="beginVideo">
+                        <source src="" type="video/mp4">
+                    </video>
+                </div>
+
+                <div class="begin-card-info">
+                    <h2 class="begin-character-name" id="beginCharName">TEST</h2>
+                    <p class="begin-character-class" id="beginCharClass">THE SWORDSMAN</p>
+                </div>
+            </div>
+
+            <p class="begin-journey-text">
+                YOUR ADVENTURE BEGINS IN <span class="begin-location" id="beginLocation">STORMHAVEN</span>...
+            </p>
+
+            <button class="begin-btn" id="beginJourneyBtn">BEGIN JOURNEY</button>
+        </div>
+    </div>
+
+    <!-- Stormhaven City Screen -->
+    <div id="stormhavenScreen" class="stormhaven-screen">
+        <div class="stormhaven-bg"></div>
+
+        <div class="stormhaven-header">
+            <h1 class="stormhaven-title">STORMHAVEN - THE CAPITAL CITY</h1>
+            <div class="stormhaven-top-right">
+                <div class="stormhaven-time" id="stormhavenTime">21:21</div>
+                <div class="stormhaven-weather">☀️</div>
+            </div>
+        </div>
+
+        <div class="stormhaven-container">
+            <!-- Sidebar -->
+            <aside class="stormhaven-sidebar">
+                <!-- Character Profile -->
+                <div class="sidebar-profile">
+                    <div class="profile-portrait">👤</div>
+                    <h3 class="profile-name" id="sidebarCharName">TEST</h3>
+                    <p class="profile-class" id="sidebarCharClass">Swordsman</p>
+
+                    <div class="stat-bar">
+                        <label>HP</label>
+                        <div class="bar-container">
+                            <div class="bar-fill hp-bar" style="width: 100%;"></div>
+                            <span class="bar-text">100/100</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-bar">
+                        <label>MANA</label>
+                        <div class="bar-container">
+                            <div class="bar-fill mana-bar" style="width: 75%;"></div>
+                            <span class="bar-text">75/100</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-bar">
+                        <label>XP</label>
+                        <div class="bar-container">
+                            <div class="bar-fill xp-bar" style="width: 45%;"></div>
+                            <span class="bar-text">45/100</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- World Section -->
+                <div class="sidebar-section">
+                    <h4 class="section-title">🌍 WORLD</h4>
+                    <nav class="sidebar-menu">
+                        <a href="#" class="menu-item active" data-section="city-gates">City Gates</a>
+                        <a href="#" class="menu-item" data-section="tavern">Tavern</a>
+                        <a href="#" class="menu-item" data-section="world-map">World Map</a>
+                        <a href="#" class="menu-item" data-section="expeditions">Expeditions</a>
+                    </nav>
+                </div>
+
+                <!-- Hero Section -->
+                <div class="sidebar-section">
+                    <h4 class="section-title">⚡ HERO</h4>
+                    <nav class="sidebar-menu">
+                        <a href="#" class="menu-item" data-section="character">Character</a>
+                        <a href="#" class="menu-item" data-section="inventory">Inventory</a>
+                        <a href="#" class="menu-item" data-section="quests">Quests</a>
+                    </nav>
+                </div>
+
+                <!-- Bottom Options -->
+                <div class="sidebar-bottom">
+                    <button class="sidebar-btn" id="testBattleBtn">⚔️ Battle Test</button>
+                    <button class="sidebar-btn logout-btn" id="logoutBtn">🚪 Logout</button>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="stormhaven-main">
+                <div class="interaction-cards">
+                    <!-- Tavern Card -->
+                    <div class="interaction-card tavern-card" data-location="tavern">
+                        <div class="card-icon">🍺</div>
+                        <h3 class="card-title">TAVERN</h3>
+                        <p class="card-subtitle">Rumors & Rest</p>
+                        <p class="card-desc">Gather information and recover your strength</p>
+                        <button class="card-btn">ENTER</button>
+                    </div>
+
+                    <!-- Market Card -->
+                    <div class="interaction-card market-card" data-location="market">
+                        <div class="card-icon">💰</div>
+                        <h3 class="card-title">MARKET</h3>
+                        <p class="card-subtitle">Trade & Gear</p>
+                        <p class="card-desc">Buy, sell, and exchange equipment</p>
+                        <button class="card-btn">ENTER</button>
+                    </div>
+
+                    <!-- Forge Card -->
+                    <div class="interaction-card forge-card" data-location="forge">
+                        <div class="card-icon">🔨</div>
+                        <h3 class="card-title">FORGE</h3>
+                        <p class="card-subtitle">Craft & Upgrade</p>
+                        <p class="card-desc">Enhance your weapons and armor</p>
+                        <button class="card-btn">ENTER</button>
+                    </div>
+
+                    <!-- Guild Hall Card -->
+                    <div class="interaction-card guild-card" data-location="guild">
+                        <div class="card-icon">🏛️</div>
+                        <h3 class="card-title">GUILD HALL</h3>
+                        <p class="card-subtitle">Quests & Glory</p>
+                        <p class="card-desc">Accept quests and earn glory</p>
+                        <button class="card-btn">ENTER</button>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- TAVERN MODAL -->
+    <div id="tavernModal" class="location-modal">
+        <div class="location-modal-overlay"></div>
+        <div class="location-modal-content tavern-theme">
+            <div class="location-modal-header">
+                <h2>🍺 THE GOLDEN DRAGON TAVERN</h2>
+                <button class="location-close-btn">&times;</button>
+            </div>
+            <div class="location-modal-body">
+                <div class="tavern-npc">
+                    <div class="npc-avatar">👨‍🍳</div>
+                    <div class="npc-dialogue">
+                        <p class="npc-name">Barmen Marcus</p>
+                        <p class="npc-text">"Hoş geldin yolcu! Bir içki ister misin? Yoksa biraz dinlenmek mi?"</p>
+                    </div>
+                </div>
+                <div class="tavern-options">
+                    <button class="tavern-btn" id="tavernRest">
+                        <span class="btn-icon">🛏️</span>
+                        <span class="btn-text">Dinlen (HP'yi Doldur)</span>
+                        <span class="btn-cost">10 Gold</span>
+                    </button>
+                    <button class="tavern-btn" id="tavernDrink">
+                        <span class="btn-icon">🍺</span>
+                        <span class="btn-text">Bir Bira İç</span>
+                        <span class="btn-cost">5 Gold</span>
+                    </button>
+                    <button class="tavern-btn" id="tavernRumor">
+                        <span class="btn-icon">👂</span>
+                        <span class="btn-text">Dedikodu Dinle</span>
+                        <span class="btn-cost">Ücretsiz</span>
+                    </button>
+                    <button class="tavern-btn" id="tavernGamble">
+                        <span class="btn-icon">🎲</span>
+                        <span class="btn-text">Kumar Oyna</span>
+                        <span class="btn-cost">20 Gold</span>
+                    </button>
+                </div>
+                <div class="tavern-result" id="tavernResult"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MARKET MODAL -->
+    <div id="marketModal" class="location-modal">
+        <div class="location-modal-overlay"></div>
+        <div class="location-modal-content market-theme">
+            <div class="location-modal-header">
+                <h2>💰 STORMHAVEN MARKET</h2>
+                <button class="location-close-btn">&times;</button>
+            </div>
+            <div class="location-modal-body">
+                <div class="market-tabs">
+                    <button class="market-tab active" data-tab="buy">🛒 Satın Al</button>
+                    <button class="market-tab" data-tab="sell">💵 Sat</button>
+                </div>
+                <div class="market-items" id="marketItems">
+                    <div class="market-item">
+                        <span class="item-icon">⚔️</span>
+                        <span class="item-name">Demir Kılıç</span>
+                        <span class="item-stats">+15 Hasar</span>
+                        <span class="item-price">100 Gold</span>
+                        <button class="buy-btn">AL</button>
+                    </div>
+                    <div class="market-item">
+                        <span class="item-icon">🛡️</span>
+                        <span class="item-name">Çelik Kalkan</span>
+                        <span class="item-stats">+20 Savunma</span>
+                        <span class="item-price">150 Gold</span>
+                        <button class="buy-btn">AL</button>
+                    </div>
+                    <div class="market-item">
+                        <span class="item-icon">🧪</span>
+                        <span class="item-name">Sağlık İksiri</span>
+                        <span class="item-stats">+50 HP</span>
+                        <span class="item-price">25 Gold</span>
+                        <button class="buy-btn">AL</button>
+                    </div>
+                    <div class="market-item">
+                        <span class="item-icon">💎</span>
+                        <span class="item-name">Mana Taşı</span>
+                        <span class="item-stats">+30 Mana</span>
+                        <span class="item-price">40 Gold</span>
+                        <button class="buy-btn">AL</button>
+                    </div>
+                </div>
+                <div class="market-gold">
+                    <span>💰 Altın: </span><span id="playerGold">500</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FORGE MODAL -->
+    <div id="forgeModal" class="location-modal">
+        <div class="location-modal-overlay"></div>
+        <div class="location-modal-content forge-theme">
+            <div class="location-modal-header">
+                <h2>🔨 MASTER BLACKSMITH</h2>
+                <button class="location-close-btn">&times;</button>
+            </div>
+            <div class="location-modal-body">
+                <div class="forge-npc">
+                    <div class="npc-avatar">⚒️</div>
+                    <div class="npc-dialogue">
+                        <p class="npc-name">Demirci Thorin</p>
+                        <p class="npc-text">"Silahlarını güçlendirmemi ister misin? En iyi işçilik burada!"</p>
+                    </div>
+                </div>
+                <div class="forge-options">
+                    <button class="forge-btn" id="forgeUpgrade">
+                        <span class="btn-icon">⬆️</span>
+                        <span class="btn-text">Silah Geliştir (+5 Hasar)</span>
+                        <span class="btn-cost">50 Gold</span>
+                    </button>
+                    <button class="forge-btn" id="forgeRepair">
+                        <span class="btn-icon">🔧</span>
+                        <span class="btn-text">Ekipman Onar</span>
+                        <span class="btn-cost">30 Gold</span>
+                    </button>
+                    <button class="forge-btn" id="forgeCraft">
+                        <span class="btn-icon">✨</span>
+                        <span class="btn-text">Yeni Silah Oluştur</span>
+                        <span class="btn-cost">200 Gold</span>
+                    </button>
+                    <button class="forge-btn" id="forgeEnchant">
+                        <span class="btn-icon">🔮</span>
+                        <span class="btn-text">Büyü Ekle</span>
+                        <span class="btn-cost">100 Gold</span>
+                    </button>
+                </div>
+                <div class="forge-result" id="forgeResult"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GUILD HALL MODAL -->
+    <div id="guildModal" class="location-modal">
+        <div class="location-modal-overlay"></div>
+        <div class="location-modal-content guild-theme">
+            <div class="location-modal-header">
+                <h2>🏛️ GUILD OF HEROES</h2>
+                <button class="location-close-btn">&times;</button>
+            </div>
+            <div class="location-modal-body">
+                <div class="guild-npc">
+                    <div class="npc-avatar">👸</div>
+                    <div class="npc-dialogue">
+                        <p class="npc-name">Lonca Lideri Elena</p>
+                        <p class="npc-text">"Kahramanlara ihtiyacımız var! Bir görev almak ister misin?"</p>
+                    </div>
+                </div>
+                <div class="quest-list">
+                    <div class="quest-item">
+                        <div class="quest-info">
+                            <h4>🐺 Kurt Avı</h4>
+                            <p>Ormandaki 5 kurdu öldür</p>
+                            <span class="quest-reward">Ödül: 100 Gold, 50 XP</span>
+                        </div>
+                        <button class="quest-btn" data-quest="wolf">KABUL ET</button>
+                    </div>
+                    <div class="quest-item">
+                        <div class="quest-info">
+                            <h4>💀 Goblin Tehdidi</h4>
+                            <p>Goblin kampını yok et</p>
+                            <span class="quest-reward">Ödül: 200 Gold, 100 XP</span>
+                        </div>
+                        <button class="quest-btn" data-quest="goblin">KABUL ET</button>
+                    </div>
+                    <div class="quest-item">
+                        <div class="quest-info">
+                            <h4>🐉 Ejderha Hazinesi</h4>
+                            <p>Ejderha inine git ve hazineyi getir</p>
+                            <span class="quest-reward">Ödül: 500 Gold, 300 XP</span>
+                        </div>
+                        <button class="quest-btn" data-quest="dragon">KABUL ET</button>
+                    </div>
+                </div>
+                <div class="guild-result" id="guildResult"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHARACTER PANEL MODAL -->
+    <div id="characterPanelModal" class="location-modal">
+        <div class="location-modal-overlay"></div>
+        <div class="location-modal-content character-theme">
+            <div class="location-modal-header">
+                <h2>🧙 CHARACTER INFO</h2>
+                <button class="location-close-btn">&times;</button>
+            </div>
+            <div class="location-modal-body">
+                <div class="char-stats">
+                    <div class="stat-row"><span>❤️ HP:</span><span id="charHP">100/100</span></div>
+                    <div class="stat-row"><span>💙 Mana:</span><span id="charMana">75/100</span></div>
+                    <div class="stat-row"><span>⚔️ Saldırı:</span><span id="charAttack">25</span></div>
+                    <div class="stat-row"><span>🛡️ Savunma:</span><span id="charDefense">15</span></div>
+                    <div class="stat-row"><span>⚡ Hız:</span><span id="charSpeed">20</span></div>
+                    <div class="stat-row"><span>💰 Altın:</span><span id="charGold">500</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- INVENTORY MODAL -->
+    <div id="inventoryModal" class="location-modal">
+        <div class="location-modal-overlay"></div>
+        <div class="location-modal-content inventory-theme">
+            <div class="location-modal-header">
+                <h2>🎒 INVENTORY</h2>
+                <button class="location-close-btn">&times;</button>
+            </div>
+            <div class="location-modal-body">
+                <div class="inventory-grid">
+                    <div class="inv-slot filled">⚔️</div>
+                    <div class="inv-slot filled">🛡️</div>
+                    <div class="inv-slot filled">🧪</div>
+                    <div class="inv-slot"></div>
+                    <div class="inv-slot"></div>
+                    <div class="inv-slot"></div>
+                    <div class="inv-slot"></div>
+                    <div class="inv-slot"></div>
+                    <div class="inv-slot"></div>
+                    <div class="inv-slot"></div>
+                    <div class="inv-slot"></div>
+                    <div class="inv-slot"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- QUESTS MODAL -->
+    <div id="questsModal" class="location-modal">
+        <div class="location-modal-overlay"></div>
+        <div class="location-modal-content quests-theme">
+            <div class="location-modal-header">
+                <h2>📜 ACTIVE QUESTS</h2>
+                <button class="location-close-btn">&times;</button>
+            </div>
+            <div class="location-modal-body">
+                <div class="active-quests" id="activeQuests">
+                    <p class="no-quests">Henüz aktif görevin yok. Lonca'dan görev al!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- EXPEDITIONS MODAL -->
+    <div id="expeditionsModal" class="location-modal">
+        <div class="location-modal-overlay"></div>
+        <div class="location-modal-content expeditions-theme">
+            <div class="location-modal-header">
+                <h2>⚔️ WORLD EXPEDITIONS</h2>
+                <button class="location-close-btn">&times;</button>
+            </div>
+            <div class="location-modal-body">
+                <div class="expeditions-list">
+                    <div class="expedition-item">
+                        <div class="exp-icon">🌲</div>
+                        <div class="exp-info">
+                            <h4>Shadow Woods</h4>
+                            <p>Level 1-5 | Düşük Tehlike</p>
+                            <span class="exp-reward">Ödül: 20-50 Gold</span>
+                        </div>
+                        <button class="exp-btn" data-loc="woods">KEŞFET</button>
+                    </div>
+                    <div class="expedition-item">
+                        <div class="exp-icon">🏜️</div>
+                        <div class="exp-info">
+                            <h4>Dusty Valley</h4>
+                            <p>Level 5-10 | Orta Tehlike</p>
+                            <span class="exp-reward">Ödül: 100-200 Gold</span>
+                        </div>
+                        <button class="exp-btn" data-loc="valley">KEŞFET</button>
+                    </div>
+                    <div class="expedition-item">
+                        <div class="exp-icon">🌋</div>
+                        <div class="exp-info">
+                            <h4>Fire Peaks</h4>
+                            <p>Level 10+ | Yüksek Tehlike</p>
+                            <span class="exp-reward">Ödül: 500+ Gold</span>
+                        </div>
+                        <button class="exp-btn" data-loc="peaks">KEŞFET</button>
+                    </div>
+                </div>
+                <div id="expeditionResult" class="tavern-result"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WORLD MAP MODAL -->
+    <div id="worldMapModal" class="location-modal">
+        <div class="location-modal-overlay"></div>
+        <div class="location-modal-content world-map-theme" style="max-width: 800px;">
+            <div class="location-modal-header">
+                <h2>🗺️ WORLD OF AZEROTH</h2>
+                <button class="location-close-btn">&times;</button>
+            </div>
+            <div class="location-modal-body" style="padding: 0;">
+                <img src="https://images.unsplash.com/photo-1589519160732-57fc498494f8?q=80&w=2000&auto=format&fit=crop"
+                    style="width: 100%; display: block; filter: sepia(0.5) contrast(1.2);">
+                <div
+                    style="position: absolute; top: 50%; left: 40%; color: red; font-weight: bold; text-shadow: 2px 2px black; font-size: 1.5rem;">
+                    STORMHAVEN</div>
+                <div
+                    style="position: absolute; top: 30%; left: 70%; color: white; font-weight: bold; text-shadow: 2px 2px black;">
+                    SHADOW WOODS</div>
+                <div
+                    style="position: absolute; top: 70%; left: 20%; color: white; font-weight: bold; text-shadow: 2px 2px black;">
+                    DUSTY VALLEY</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

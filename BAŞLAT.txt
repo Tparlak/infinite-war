@@ -1,0 +1,130 @@
+🎮 COMBAT TEST - BAŞLATMA REHBERI
+═══════════════════════════════════════════════════════════════
+
+✅ YAPILMIŞLAR (Otomatik olarak başlatıldı):
+
+1. ✓ localStorage Sistemi
+   └─ Hero verilerini tarayıcı belleğinde saklıyor
+   └─ Yapılandırmalar: HP: 100, Mana: 75, Level: 1
+
+2. ✓ FBX Model Yükleme
+   └─ assets/models/paladin.fbx yüklenecek
+   └─ Idle, Run, Attack animasyonları hazır
+
+3. ✓ UI Senkronizasyonu  
+   └─ Pozisyon bilgisi (X, Y, Z) canlı güncelleniyor
+   └─ HP ve Mana barları ekrana gösterilecek
+
+4. ✓ Skill Bar - Saldırı Sistemi
+   └─ Q tuşu veya Saldırı butonuna basıldığında:
+      • Attack animasyonu oynatılıyor
+      • -5 Mana harcaniyor
+      • 50 hasar yakındaki düşmanlara veriyor
+      • localStorage'a otomatik kaydediliyor
+
+═══════════════════════════════════════════════════════════════
+
+📁 DOSYALAR (C:\Users\user\Downloads\wb01-main\wb01-main\):
+
+✓ combat.html                  - Ana oyun dosyası (güncellenmiş)
+✓ setup-combat.html           - Setup arayüzü
+✓ COMBAT_UPDATE.md            - Detaylı rehber
+✓ COMBAT_TEST_REPORT.html     - Tamamlama raporu
+✓ test-setup.js               - Test scripti
+
+═══════════════════════════════════════════════════════════════
+
+🎮 OYUNU BAŞLATMAK İÇİN:
+
+1. Windows Explorer'ı aç veya terminal'de şu komutu çalıştır:
+   cd c:\Users\user\Downloads\wb01-main\wb01-main
+   
+2. combat.html dosyasını sağ tıkla → "Open with Browser"
+   veya Firefox/Chrome ile aç
+
+3. VEYA internet explorer'da aç:
+   Ctrl+L tuşları basıp adresi yapıştır
+
+═══════════════════════════════════════════════════════════════
+
+🕹️ OYUN KONTROLLERİ:
+
+⌨️  W           → İleri hareket (Run animasyonu)
+⌨️  A           → Sol hareket (Run animasyonu)
+⌨️  S           → Geri hareket (Run animasyonu)
+⌨️  D           → Sağ hareket (Run animasyonu)
+⌨️  SPACE       → Zıplama
+⌨️  Q           → Saldırı (-5 Mana, 50 hasar)
+🖱️  Saldırı Btn → Saldırı (-5 Mana, 50 hasar)
+
+═══════════════════════════════════════════════════════════════
+
+📊 KONTROL PANEL (Sol Üst):
+
+Karakter:  Paladin
+Level:     1
+Pozisyon:  X.X, Y.Y, Z.Z (dinamik)
+FPS:       60
+HP:        100/100 [████████████]
+MANA:      75/100  [█████████░░░]
+
+═══════════════════════════════════════════════════════════════
+
+⚠️ GEREKLİ DOSYALAR:
+
+assets/models/ klasöründe şu dosyaların olması GEREKLI:
+├── paladin.fbx     (Ana karakter)
+├── idle.fbx        (Durağan duruş)
+├── run.fbx         (Koşma)
+└── attack.fbx      (Saldırı)
+
+Eğer bu dosyalar yoksa:
+→ Unity/Blender'dan export edin
+→ Animasyonları içeren FBX formatında kaydedin
+→ assets/models/ klasöründe saklayın
+
+═══════════════════════════════════════════════════════════════
+
+🧪 TEST KONTROL LİSTESİ:
+
+□ combat.html açılıyor
+□ localStorage'dan hero verisi yükleniyor
+□ "✅ Hero verileri localStorage'dan yüklendi" konsol mesajı
+□ FBX modeli yükleniyor
+□ W-A-S-D tuşlarıyla hareket ediyor
+□ Run animasyonu oynatılıyor
+□ Q tuşuna basıldığında saldırı animasyonu oynatılıyor
+□ Mana 5 azalıyor
+□ Pozisyon bilgisi güncelleniyorsanız
+□ Düşmanlar hareket ediyor
+□ Saldırı düşmana hasar veriyor
+
+═══════════════════════════════════════════════════════════════
+
+🐛 SORUN GIDERME:
+
+Problem: Model yükleme hatası
+Çözüm: 
+  1. Console'a (F12) bak
+  2. "❌ Model yükleme hatası" mesajı varsa FBX dosyalarının yolunu kontrol et
+  3. assets/models/ klasörü var mı kontrol et
+
+Problem: Animasyonlar oynatılmıyor
+Çözüm:
+  1. FBX dosyalarında animasyon klipinin olduğundan emin ol
+  2. Console'da "✅ Animation yüklendi" mesajını gör
+  3. Unity/Blender'da animasyonları yeniden export et
+
+Problem: Mana gösterilmiyor
+Çözüm:
+  1. Console'da playerMana değerini kontrol et
+  2. "MANA" yazısı sol üstte görünür mü kontrol et
+  3. Sayfayı yenile (F5)
+
+═══════════════════════════════════════════════════════════════
+
+✨ KURULUM TAMAMLANDI! OYUNA HOŞ GELDİNİZ! ⚔️
+
+Soru/Sorun: Konsolda (F12) açıp hata mesajlarını görün.
+
+═══════════════════════════════════════════════════════════════

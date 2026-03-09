@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Infinite War - Combat System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tahoma', sans-serif;
+            overflow: hidden;
+            background-color: #a3d1ff;
+            opacity: 0;
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        #hud {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 280px;
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid #5c4b31;
+            padding: 12px;
+            color: #ffae00;
+            z-index: 10;
+            border-radius: 4px;
+        }
+
+        .bar {
+            width: 100%;
+            height: 20px;
+            background: #1a1a1a;
+            border: 1px solid #444;
+            margin: 5px 0;
+            position: relative;
+        }
+
+        #hp-fill {
+            height: 100%;
+            background: linear-gradient(to bottom, #f00, #800);
+            width: 100%;
+        }
+
+        .bar-text {
+            position: absolute;
+            width: 100%;
+            text-align: center;
+            top: 0;
+            color: #fff;
+            font-size: 11px;
+            font-weight: bold;
+            line-height: 18px;
+            text-shadow: 1px 1px #000;
+        }
+
+        #controls-hint {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.7);
+            color: #ffae00;
+            padding: 10px 20px;
+            border-radius: 4px;
+            border: 1px solid #5c4b31;
+            font-size: 14px;
+            z-index: 10;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="hud">
+        <div><strong id="playerName">Paladin</strong> <span style="float:right">Lv. 1</span></div>
+        <div class="bar">
+            <div id="hp-fill"></div>
+            <div class="bar-text">100 / 100</div>
+        </div>
+        <button id="backBtn"
+            style="margin-top: 10px; width: 100%; padding: 8px; background: linear-gradient(to bottom, #8b4513, #5c3317); border: 1px solid #d4af37; color: #ffae00; cursor: pointer; font-family: 'Tahoma', sans-serif; font-weight: bold; border-radius: 4px;">⟵
+            Şehre Dön</button>
+    </div>
+
+    <div id="controls-hint">⌨️ WASD - Hareket | ESC - Menü</div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/libs/fflate.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/FBXLoader.js"></script>
+    <script src="assets.js"></script>
+
+    <script>
+        let scene, camera, renderer, player, mixer, clock = new THREE.Clock();
+        let actions = {}, currentAction, lastAction;
+        let keys = {};
+
+        // Helper to convert Base64 to ArrayBuffer
+        function _base64ToArrayBuffer(base64) {
+            var binary_string = window.atob(base64);
+            var len = binary_string.length;
+            var bytes = new Uint8Array(len);
+            for (var i = 0; i < len; i++) {
+                bytes[i] = binary_string.charCodeAt(i);
+            }
+            return bytes.buffer;
+        }
+
+        function init() {
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0xa3d1ff);
+            scene.fog = new THREE.Fog(0xa3d1ff, 200, 1000);
+
+            camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 1, 2000);
+            camera.position.set(0, 200, 400);
+
+            renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.shadowMap.enabled = true;
+            document.body.appendChild(renderer.domElement);
+
+            scene.add(new THREE.AmbientLight(0xffffff, 0.9));
+            const sun = new THREE.DirectionalLight(0xffffff, 1.2);
+            sun.position.set(100, 400, 100);
+            sun.castShadow = true;
+            scene.add(sun);
+
+            const ground = new THREE.Mesh(new THREE.PlaneGeometry(5000, 5000), new THREE.MeshStandardMaterial({ color: 0x4a7c44 }));
+            ground.rotation.x = -Math.PI / 2;
+            ground.receiveShadow = true;
+            scene.add(ground);
+
+            const loader = new THREE.FBXLoader();
+
+            // Error handler for model loading
+            const onModelError = (error) => {
+                console.warn('⚠️ Model yüklenemedi, fallback kullanılıyor:', error);
+                createFallbackPlayer();
+            };
+
+            // Create fallback player (cube) when models can't load
+            function createFallbackPlayer() {
+                if (player) return; // Already created
+
+                console.log('🎮 Demo mod: Basit karakter oluşturuluyor');
+
+                // Create a simple character representation
+                const bodyGeometry = new THREE.BoxGeometry(30, 60, 20);
+                const bodyMaterial = new THREE.MeshStandardMaterial({ color: 0x4488ff });
+                player = new THREE.Mesh(bodyGeometry, bodyMaterial);
+                player.position.y = 30;
+                player.castShadow = true;
+
+                // Add a head
+                const headGeometry = new THREE.SphereGeometry(15, 16, 16);
+                const headMaterial = new THREE.MeshStandardMaterial({ color: 0xffcc99 });
+                const head = new THREE.Mesh(headGeometry, headMaterial);
+                head.position.y = 45;
+                head.castShadow = true;
+                player.add(head);
+
+                // Add a sword
+                const swordGeometry = new THREE.BoxGeometry(5, 40, 5);
+                const swordMaterial = new THREE.MeshStandardMaterial({ color: 0xcccccc });
+                const sword = new THREE.Mesh(swordGeometry, swordMaterial);
+                sword.position.set(25, 10, 0);
+                sword.rotation.z = Math.PI / 4;
+                sword.castShadow = true;
+                player.add(sword);
+
+                scene.add(player);
+
+                // Update HUD
+                document.querySelector('#hud strong').textContent = 'Demo Warrior';
+                showHudMessage('⚔️ Demo Mode - WASD ile hareket et!');
+            }
+
+            // Show message in HUD
+            function showHudMessage(msg) {
+                let msgDiv = document.getElementById('hud-message');
+                if (!msgDiv) {
+                    msgDiv = document.createElement('div');
+                    msgDiv.id = 'hud-message';
+                    msgDiv.style.cssText = 'margin-top: 10px; padding: 8px; background: rgba(0,100,0,0.8); border-radius: 4px; font-size: 12px;';
+                    document.getElementById('hud').appendChild(msgDiv);
+                }
+                msgDiv.textContent = msg;
+            }
+
+            // Try to load the model from embedded assets
+            if (typeof GA_ASSETS !== 'undefined' && GA_ASSETS['paladin.fbx']) {
+                console.log('📦 Loading embedded Paladin model...');
+                const buffer = _base64ToArrayBuffer(GA_ASSETS['paladin.fbx']);
+                const fbx = loader.parse(buffer, './assets/models/');
+
+                player = fbx;
+                player.scale.set(0.2, 0.2, 0.2);
+                player.traverse(n => { if (n.isMesh) n.castShadow = true; });
+                scene.add(player);
+
+                mixer = new THREE.AnimationMixer(player);
+
+                function makeAnimationInPlace(clip) {
+                    // Remove position changes for the root bone (usually Hips) to prevent snapping
+                    clip.tracks = clip.tracks.filter(track => !track.name.endsWith('.position'));
+                    return clip;
+                }
+
+                const animLoader = (name, fileName) => {
+                    if (GA_ASSETS[fileName]) {
+                        const animBuffer = _base64ToArrayBuffer(GA_ASSETS[fileName]);
+                        const anim = loader.parse(animBuffer, './assets/models/');
+                        let clip = anim.animations[0];
+
+                        // Force in-place for all movement animations
+                        clip = makeAnimationInPlace(clip);
+
+                        const action = mixer.clipAction(clip);
+
+                        action.loop = THREE.LoopRepeat;
+                        action.clampWhenFinished = false;
+                        action.fadeIn(0.2); // Slower fade in
+                        action.setEffectiveTimeScale(0.9); // Slightly slower for heavy feel
+                        action.setEffectiveWeight(1);
+
+                        actions[name] = action;
+                        if (name === 'idle') {
+                            action.play();
+                            currentAction = action;
+                        }
+                    } else {
+                        console.warn(`Animasyon verisi bulunamadı: ${fileName}`);
+                    }
+                };
+
+                animLoader('idle', 'Idle.fbx');
+                animLoader('run', 'Run.fbx');
+            } else {
+                console.warn('⚠️ Embedded assets not found, using fallback');
+                createFallbackPlayer();
+            }
+
+            animate();
+        }
+
+        function setAction(toActionName) {
+            if (!actions[toActionName] || currentAction === actions[toActionName]) return;
+
+            lastAction = currentAction;
+            currentAction = actions[toActionName];
+
+            if (lastAction) {
+                lastAction.fadeOut(0.15); // Hızlı geçiş takılmayı gizler
+            }
+
+            currentAction
+                .reset()
+                .setEffectiveTimeScale(1)
+                .setEffectiveWeight(1)
+                .fadeIn(0.15)
+                .play();
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            const delta = clock.getDelta();
+
+            if (mixer) mixer.update(delta);
+
+            if (player) {
+                let moving = false;
+                let moveSpeed = 220.0;
+                let rotateSpeed = 10.0; // Rotation damping speed
+
+                let inputX = 0;
+                let inputZ = 0;
+
+                if (keys['w']) inputZ += 1;
+                if (keys['s']) inputZ -= 1;
+                if (keys['a']) inputX += 1;
+                if (keys['d']) inputX -= 1;
+
+                if (inputX !== 0 || inputZ !== 0) {
+                    moving = true;
+
+                    // Calculate target angle from inputs (matching W=PI, S=0 orientation)
+                    let targetAngle = Math.atan2(-inputX, -inputZ);
+
+                    // Smoothly rotate towards target angle (handling wrap-around)
+                    let diff = targetAngle - player.rotation.y;
+                    while (diff < -Math.PI) diff += Math.PI * 2;
+                    while (diff > Math.PI) diff -= Math.PI * 2;
+                    player.rotation.y += diff * rotateSpeed * delta;
+
+                    setAction('run');
+
+                    // Move forward in the direction the player is facing
+                    // Using translateZ since FBX models usually face -Z or +Z
+                    player.translateZ(moveSpeed * delta);
+
+                    // Sync animation speed
+                    if (actions['run']) actions['run'].setEffectiveTimeScale(1.0);
+                } else {
+                    setAction('idle');
+                    if (actions['idle']) actions['idle'].setEffectiveTimeScale(1.0);
+                }
+
+                // Akıcı Kamera Takibi
+                const camOffset = new THREE.Vector3(player.position.x, player.position.y + 220, player.position.z + 480);
+                camera.position.lerp(camOffset, 0.08);
+                camera.lookAt(player.position.x, player.position.y + 60, player.position.z);
+            }
+            renderer.render(scene, camera);
+        }
+
+        window.addEventListener('keydown', e => keys[e.key.toLowerCase()] = true);
+        window.addEventListener('keyup', e => keys[e.key.toLowerCase()] = false);
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // Back button handler with smooth transition
+        document.getElementById('backBtn').addEventListener('click', function () {
+            // Fade out effect
+            document.body.style.animation = 'none';
+            document.body.style.transition = 'opacity 0.5s ease-out';
+            document.body.style.opacity = '0';
+
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 500);
+        });
+
+        // ESC key to return to city
+        window.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                document.getElementById('backBtn').click();
+            }
+        });
+
+        window.onload = init;
+    </script>
+</body>
+
+</html>

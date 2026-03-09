@@ -1,4 +1,4 @@
-// Character Selection Panel JavaScript
+// Infinite War - Core Game Logic
 
 // Global Character Data
 let characterNameInput = ''; // Store the entered character name

@@ -1,4 +1,4 @@
--- Character Creation Panel Veritabanı Şeması
+-- Infinite War - Veritabanı Şeması
 
 -- Karakterlerin temel bilgilerini depolayan tablo
 CREATE TABLE characters (
